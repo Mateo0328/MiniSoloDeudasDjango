@@ -29,7 +29,6 @@
             </thead>
 
             <tbody>
-
                 {% for cliente in clientes %}
                 <tr>
 
@@ -59,8 +58,13 @@
                     </td>
 
                 </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                        No hay clientes registrados todavía.
+                    </td>
+                </tr>
                 {% endfor %}
-
             </tbody>
 
         </table>
