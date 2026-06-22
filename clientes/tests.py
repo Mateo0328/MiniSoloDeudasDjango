@@ -26,6 +26,14 @@ class ClientesUrlsTests(SimpleTestCase):
         self.assertEqual(reverse('crear_cliente'), '/clientes/nuevo/')
         self.assertIs(resolve('/clientes/nuevo/').func, views.crear_cliente)
 
+    def test_editar_cliente_url_resuelve_correctamente(self):
+        self.assertEqual(reverse('editar_cliente', args=[1]), '/clientes/editar/1/')
+        self.assertIs(resolve('/clientes/editar/1/').func, views.editar_cliente)
+
+    def test_eliminar_cliente_url_resuelve_correctamente(self):
+        self.assertEqual(reverse('eliminar_cliente', args=[1]), '/clientes/eliminar/1/')
+        self.assertIs(resolve('/clientes/eliminar/1/').func, views.eliminar_cliente)
+
     def test_crear_prestamo_url_resuelve_correctamente(self):
         self.assertEqual(reverse('crear_prestamo'), '/clientes/prestamos/nuevo/')
         self.assertIs(resolve('/clientes/prestamos/nuevo/').func, views.crear_prestamo)
