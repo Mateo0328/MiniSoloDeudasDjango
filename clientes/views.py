@@ -218,6 +218,7 @@ def eliminar_prestamo(request, id_prestamo):
 def login_view(request):
 
     mensaje = ''
+    next_url = request.GET.get('next') or request.POST.get('next') or '/clientes/'
 
     if request.method == 'POST':
 
@@ -234,7 +235,7 @@ def login_view(request):
 
             login(request, user)
 
-            return redirect('/clientes/')
+            return redirect(next_url)
 
         mensaje = 'Usuario o contraseña incorrectos'
 
@@ -242,7 +243,8 @@ def login_view(request):
         request,
         'login.html',
         {
-            'mensaje': mensaje
+            'mensaje': mensaje,
+            'next': next_url
         }
     )
 
