@@ -16,6 +16,15 @@ def es_administrador(usuario):
         name='Administrador'
     ).exists()
 
+
+def registrar_trazabilidad(accion, tabla_afectada):
+    Trazabilidad.objects.create(
+        usuario='Administrador',
+        accion=accion,
+        tabla_afectada=tabla_afectada,
+        fecha_evento='2026-06-22 00:00:00'
+    )
+
 @login_required
 def lista_clientes(request):
     clientes = Cliente.objects.all().order_by('nombre')
@@ -70,12 +79,7 @@ def crear_cliente(request):
                 estado='activo'
             )
 
-            Trazabilidad.objects.create(
-                usuario='Administrador',
-                accion='Creó un cliente',
-                tabla_afectada='clientes',
-                fecha_evento='2026-06-21 23:00:00'
-            )
+            registrar_trazabilidad('Creó un cliente', 'clientes')
 
             return redirect('lista_clientes')
 
@@ -111,12 +115,7 @@ def editar_cliente(request, id_cliente):
 
         cliente.save()
 
-        Trazabilidad.objects.create(
-            usuario='Administrador',
-            accion='Actualizó un cliente',
-            tabla_afectada='clientes',
-            fecha_evento='2026-06-21 23:00:00'
-        )
+        registrar_trazabilidad('Actualizó un cliente', 'clientes')
 
         return redirect('lista_clientes')
 
@@ -140,12 +139,7 @@ def eliminar_cliente(request, id_cliente):
 
     if request.method == 'POST':
 
-        Trazabilidad.objects.create(
-            usuario='Administrador',
-            accion='Eliminó un cliente',
-            tabla_afectada='clientes',
-            fecha_evento='2026-06-21 23:00:00'
-        )
+        registrar_trazabilidad('Eliminó un cliente', 'clientes')
 
         cliente.delete()
 
@@ -188,12 +182,7 @@ def crear_prestamo(request):
             observaciones=request.POST.get('observaciones')
         )
 
-        Trazabilidad.objects.create(
-            usuario='Administrador',
-            accion='Creó un préstamo',
-            tabla_afectada='prestamos',
-            fecha_evento='2026-06-22 00:00:00'
-        )
+        registrar_trazabilidad('Creó un préstamo', 'prestamos')
 
         return redirect('lista_prestamos')
 
@@ -220,12 +209,7 @@ def eliminar_prestamo(request, id_prestamo):
 
     if request.method == 'POST':
 
-        Trazabilidad.objects.create(
-            usuario='Administrador',
-            accion='Eliminó un préstamo',
-            tabla_afectada='prestamos',
-            fecha_evento='2026-06-22 00:00:00'
-        )
+        registrar_trazabilidad('Eliminó un préstamo', 'prestamos')
 
         prestamo.delete()
 
