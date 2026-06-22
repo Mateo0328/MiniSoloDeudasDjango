@@ -17,7 +17,7 @@
 
             <div class="container">
 
-                <a class="navbar-brand" href="/clientes/">
+                <a class="navbar-brand" href="{% url 'lista_clientes' %}">
                     MiniSoloDeudas
                 </a>
 
@@ -29,17 +29,18 @@
                         Bienvenido {{ user.username }}
                     </span>
 
-                    <a href="/clientes/" class="btn btn-outline-light me-2">
+                    <a href="{% url 'lista_clientes' %}"
+                        class="btn btn-outline-light me-2">
                         Clientes
                     </a>
 
-                    <a href="/clientes/prestamos/"
+                    <a href="{% url 'lista_prestamos' %}"
                         class="btn btn-outline-light me-2">
                         Préstamos
                     </a>
 
                     <a
-                        href="/clientes/logout/"
+                        href="{% url 'logout' %}"
                         class="btn btn-danger"
                         onclick="return confirm('¿Deseas cerrar sesión?');">
                         Salir
