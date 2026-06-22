@@ -1,7 +1,20 @@
-from django.test import SimpleTestCase
+from django.test import Client, SimpleTestCase
 from django.urls import resolve, reverse
 
 from . import views
+
+
+class ProyectoViewsTests(SimpleTestCase):
+    def setUp(self):
+        self.client = Client()
+
+    def test_raiz_redirige_al_login(self):
+        response = self.client.get('/')
+        self.assertRedirects(response, '/clientes/login/', fetch_redirect_response=False)
+
+    def test_logout_rechaza_get(self):
+        response = self.client.get('/clientes/logout/')
+        self.assertEqual(response.status_code, 405)
 
 
 class ClientesUrlsTests(SimpleTestCase):
