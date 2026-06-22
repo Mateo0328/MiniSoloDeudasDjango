@@ -39,12 +39,16 @@
                         Préstamos
                     </a>
 
-                    <a
-                        href="{% url 'logout' %}"
-                        class="btn btn-danger"
-                        onclick="return confirm('¿Deseas cerrar sesión?');">
-                        Salir
-                    </a>
+                    <form
+                        method="POST"
+                        action="{% url 'logout' %}"
+                        class="d-inline"
+                        onsubmit="return confirm('¿Deseas cerrar sesión?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">
+                            Salir
+                        </button>
+                    </form>
 
                     {% endif %}
 

@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import Group
 from django.http import HttpResponseForbidden
+from django.views.decorators.http import require_POST
 
 def es_administrador(usuario):
 
@@ -249,6 +250,7 @@ def login_view(request):
     )
 
 
+@require_POST
 def logout_view(request):
 
     logout(request)
