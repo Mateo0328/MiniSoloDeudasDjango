@@ -25,7 +25,10 @@ SECRET_KEY = 'django-insecure-qqzu-!i*&91=zt2#cywnro(!ykl!+7xy#c@9mew0^jnhrv_uc4
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+]
 
 
 # Application definition
@@ -107,9 +110,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'es-co'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Bogota'
 
 USE_I18N = True
 
@@ -133,7 +136,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = '/clientes/login/'
 LOGIN_REDIRECT_URL = '/clientes/'
-LOGOUT_REDIRECT_URL = 'clientes/login/'
+LOGOUT_REDIRECT_URL = '/clientes/login/'
 
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
