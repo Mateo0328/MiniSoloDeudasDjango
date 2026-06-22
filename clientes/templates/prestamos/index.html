@@ -33,7 +33,6 @@
             </thead>
 
             <tbody>
-
                 {% for prestamo in prestamos %}
                 <tr>
 
@@ -57,8 +56,13 @@
                     </td>
 
                 </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">
+                        No hay préstamos registrados todavía.
+                    </td>
+                </tr>
                 {% endfor %}
-
             </tbody>
 
         </table>
