@@ -6,7 +6,7 @@
 
     <h2>Listado de Préstamos</h2>
 
-    <a href="/clientes/prestamos/nuevo/" class="btn btn-success">
+    <a href="{% url 'crear_prestamo' %}" class="btn btn-success">
         Nuevo Préstamo
     </a>
 
@@ -46,7 +46,7 @@
                     <td>
                         <form
                             method="POST"
-                            action="/clientes/prestamos/eliminar/{{ prestamo.id_prestamo }}/"
+                            action="{% url 'eliminar_prestamo' prestamo.id_prestamo %}"
                             class="d-inline"
                             onsubmit="return confirm('¿Deseas eliminar este préstamo?');">
                             {% csrf_token %}
