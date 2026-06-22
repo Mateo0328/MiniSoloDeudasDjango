@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-warning">
+        <h3>Editar Cliente</h3>
+    </div>
+
+    <div class="card-body">
+
+        <form
+            method="POST"
+            onsubmit="return confirm('¿Deseas guardar los cambios de este cliente?');">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Cédula</label>
+                <input
+                    type="text"
+                    name="cedula"
+                    value="{{ cliente.cedula }}"
+                    class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input
+                    type="text"
+                    name="nombre"
+                    value="{{ cliente.nombre }}"
+                    class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Correo</label>
+                <input
+                    type="email"
+                    name="correo"
+                    value="{{ cliente.correo }}"
+                    class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Teléfono</label>
+                <input
+                    type="text"
+                    name="telefono"
+                    value="{{ cliente.telefono }}"
+                    class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Dirección</label>
+                <input
+                    type="text"
+                    name="direccion"
+                    value="{{ cliente.direccion }}"
+                    class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Actualizar
+            </button>
+
+            <a href="/clientes/" class="btn btn-secondary">
+                Volver
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MiniSoloDeudas</title>
+
+        <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    </head>
+
+    <body>
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+            <div class="container">
+
+                <a class="navbar-brand" href="/clientes/">
+                    MiniSoloDeudas
+                </a>
+
+                <div>
+
+                    {% if user.is_authenticated %}
+
+                    <span class="text-white me-3">
+                        Bienvenido {{ user.username }}
+                    </span>
+
+                    <a href="/clientes/" class="btn btn-outline-light me-2">
+                        Clientes
+                    </a>
+
+                    <a href="/clientes/prestamos/"
+                        class="btn btn-outline-light me-2">
+                        Préstamos
+                    </a>
+
+                    <a
+                        href="/clientes/logout/"
+                        class="btn btn-danger"
+                        onclick="return confirm('¿Deseas cerrar sesión?');">
+                        Salir
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </nav>
+
+        <div class="container mt-4">
+
+            {% block contenido %}
+            {% endblock %}
+
+        </div>
+
+    </body>
+</html>

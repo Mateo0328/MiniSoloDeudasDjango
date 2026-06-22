@@ -1,0 +1,28 @@
+from django.test import SimpleTestCase
+from django.urls import resolve, reverse
+
+from . import views
+
+
+class ClientesUrlsTests(SimpleTestCase):
+    def test_lista_clientes_url_resuelve_correctamente(self):
+        self.assertEqual(reverse('lista_clientes'), '/clientes/')
+        self.assertIs(resolve('/clientes/').func, views.lista_clientes)
+
+    def test_crear_cliente_url_resuelve_correctamente(self):
+        self.assertEqual(reverse('crear_cliente'), '/clientes/nuevo/')
+        self.assertIs(resolve('/clientes/nuevo/').func, views.crear_cliente)
+
+    def test_crear_prestamo_url_resuelve_correctamente(self):
+        self.assertEqual(reverse('crear_prestamo'), '/clientes/prestamos/nuevo/')
+        self.assertIs(resolve('/clientes/prestamos/nuevo/').func, views.crear_prestamo)
+
+    def test_eliminar_prestamo_url_resuelve_correctamente(self):
+        self.assertEqual(
+            reverse('eliminar_prestamo', args=[1]),
+            '/clientes/prestamos/eliminar/1/'
+        )
+        self.assertIs(
+            resolve('/clientes/prestamos/eliminar/1/').func,
+            views.eliminar_prestamo
+        )

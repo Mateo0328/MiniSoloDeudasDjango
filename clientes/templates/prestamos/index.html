@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Listado de Préstamos</h2>
+
+    <a href="/clientes/prestamos/nuevo/" class="btn btn-success">
+        Nuevo Préstamo
+    </a>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-striped table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Cliente</th>
+                    <th>Monto</th>
+                    <th>Interés</th>
+                    <th>Estado</th>
+                    <th>Fecha Inicio</th>
+                    <th>Fecha Vencimiento</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for prestamo in prestamos %}
+                <tr>
+
+                    <td>{{ prestamo.id_cliente.nombre }}</td>
+                    <td>${{ prestamo.monto_total }}</td>
+                    <td>{{ prestamo.tasa_interes }}%</td>
+                    <td>{{ prestamo.estado }}</td>
+                    <td>{{ prestamo.fecha_inicio }}</td>
+                    <td>{{ prestamo.fecha_vencimiento }}</td>
+                    <td>
+                        <form
+                            method="POST"
+                            action="/clientes/prestamos/eliminar/{{ prestamo.id_prestamo }}/"
+                            class="d-inline"
+                            onsubmit="return confirm('¿Deseas eliminar este préstamo?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
