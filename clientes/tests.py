@@ -18,6 +18,10 @@ class ProyectoViewsTests(SimpleTestCase):
 
 
 class ClientesUrlsTests(SimpleTestCase):
+    def test_lista_prestamos_url_resuelve_correctamente(self):
+        self.assertEqual(reverse('lista_prestamos'), '/clientes/prestamos/')
+        self.assertIs(resolve('/clientes/prestamos/').func, views.lista_prestamos)
+
     def test_lista_clientes_url_resuelve_correctamente(self):
         self.assertEqual(reverse('lista_clientes'), '/clientes/')
         self.assertIs(resolve('/clientes/').func, views.lista_clientes)
@@ -47,3 +51,9 @@ class ClientesUrlsTests(SimpleTestCase):
             resolve('/clientes/prestamos/eliminar/1/').func,
             views.eliminar_prestamo
         )
+
+    def test_login_y_logout_urls_resuelven_correctamente(self):
+        self.assertEqual(reverse('login'), '/clientes/login/')
+        self.assertEqual(reverse('logout'), '/clientes/logout/')
+        self.assertIs(resolve('/clientes/login/').func, views.login_view)
+        self.assertIs(resolve('/clientes/logout/').func, views.logout_view)
