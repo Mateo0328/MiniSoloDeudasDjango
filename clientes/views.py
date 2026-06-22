@@ -93,7 +93,7 @@ def crear_cliente(request):
 @login_required
 def editar_cliente(request, id_cliente):
 
-    cliente = Cliente.objects.get(id_cliente=id_cliente)
+    cliente = get_object_or_404(Cliente, id_cliente=id_cliente)
     
     if not es_administrador(request.user):
         return HttpResponseForbidden(
@@ -131,7 +131,7 @@ def editar_cliente(request, id_cliente):
 @login_required
 def eliminar_cliente(request, id_cliente):
 
-    cliente = Cliente.objects.get(id_cliente=id_cliente)
+    cliente = get_object_or_404(Cliente, id_cliente=id_cliente)
     
     if not es_administrador(request.user):
         return HttpResponseForbidden(
@@ -176,9 +176,7 @@ def crear_prestamo(request):
 
     if request.method == 'POST':
 
-        cliente = Cliente.objects.get(
-            id_cliente=request.POST.get('id_cliente')
-        )
+        cliente = get_object_or_404(Cliente, id_cliente=request.POST.get('id_cliente'))
 
         Prestamo.objects.create(
             id_cliente=cliente,
